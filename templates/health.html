@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Nutrition - CropGuide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --accent-color: #8bc34a;
+            --light-green: #e8f5e9;
+            --dark-green: #1b5e20;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .health-hero {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .crop-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .crop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .crop-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .health-benefits {
+            background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .nutrition-facts {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn-health {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 0.5rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-health:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .crop-selector {
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .benefit-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-seedling me-2"></i>
+                CropGuide
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Home</a>
+                <a class="nav-link" href="/dashboard"><i class="fas fa-chart-bar me-1"></i> Dashboard</a>
+                <a class="nav-link" href="/farming"><i class="fas fa-tractor me-1"></i> Farming</a>
+                <a class="nav-link active" href="/health"><i class="fas fa-heartbeat me-1"></i> Health</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="health-hero">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="fas fa-heartbeat me-3"></i>Health & Nutrition
+            </h1>
+            <p class="lead">Discover the health benefits and nutritional values of your favorite crops</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Crop Selection -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="crop-selector">
+                    <label for="cropSelect" class="form-label fw-bold">Select a Crop:</label>
+                    <select class="form-select form-select-lg" id="cropSelect">
+                        <option value="">Choose a crop...</option>
+                        <option value="Tomato">🍅 Tomato</option>
+                        <option value="Carrot">🥕 Carrot</option>
+                        <option value="Cabbage">🥬 Cabbage</option>
+                        <option value="Potato">🥔 Potato</option>
+                        <option value="Onion">🧅 Onion</option>
+                        <option value="Cucumber">🥒 Cucumber</option>
+                        <option value="Mango">🥭 Mango</option>
+                        <option value="Banana">🍌 Banana</option>
+                        <option value="Orange">🍊 Orange</option>
+                        <option value="Watermelon">🍉 Watermelon</option>
+                        <option value="Chili">🌶️ Chili</option>
+                        <option value="Rice">🍚 Rice</option>
+                        <option value="Wheat">🌾 Wheat</option>
+                        <option value="Maize">🌽 Maize</option>
+                        <option value="Grapes">🍇 Grapes</option>
+                        <option value="Papaya">🍈 Papaya</option>
+                        <option value="Lychee">🍒 Lychee</option>
+                        <option value="Plums">🍑 Plums</option>
+                        <option value="Jamun">🫐 Jamun</option>
+                        <option value="Sugarcane">🎋 Sugarcane</option>
+                        <option value="Cotton">👕 Cotton</option>
+                        <option value="Sunflower">🌻 Sunflower</option>
+                        <option value="Mustard">🌿 Mustard</option>
+                        <option value="Peas">🌱 Peas</option>
+                        <option value="Barley">⚫ Barley</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading health information...</p>
+        </div>
+
+        <!-- Health Information Display -->
+        <div id="healthInfo" style="display: none;">
+            <!-- Health Benefits Section - Now appears first -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="crop-card p-4">
+                        <h3 class="mb-3">
+                            <i class="fas fa-heart me-2 text-danger"></i>
+                            Health Benefits
+                        </h3>
+                        <div class="health-benefits">
+                            <p id="healthBenefits" class="mb-0 fs-5"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nutrition Facts -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="nutrition-facts">
+                        <h3 class="mb-3">
+                            <i class="fas fa-apple-alt me-2 text-warning"></i>
+                            Nutritional Information
+                        </h3>
+                        <div class="row" id="nutritionData">
+                            <!-- Nutrition data will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section - Updated to reflect removal of video feature -->
+        <div class="row mt-5">
+            <div class="col-md-6 text-center mb-4">
+                <div class="feature-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h5>Health Benefits</h5>
+                <p class="text-muted">Learn about the nutritional values and health benefits of each crop</p>
+            </div>
+            <div class="col-md-6 text-center mb-4">
+                <div class="feature-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h5>Nutrition Facts</h5>
+                <p class="text-muted">Get detailed nutritional information for informed dietary choices</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2024 CropGuide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('cropSelect').addEventListener('change', function() {
+            const crop = this.value;
+            if (crop) {
+                loadHealthInfo(crop);
+            } else {
+                document.getElementById('healthInfo').style.display = 'none';
+            }
+        });
+
+        function loadHealthInfo(crop) {
+            // Show loading spinner
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('healthInfo').style.display = 'none';
+
+            // In a real application, you would fetch this data from your server
+            // For this example, we'll simulate the data
+            setTimeout(() => {
+                // Update health benefits based on crop
+                document.getElementById('healthBenefits').textContent = getHealthBenefits(crop);
+                
+                // Update nutrition data
+                updateNutritionData(crop);
+
+                // Hide loading spinner and show content
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('healthInfo').style.display = 'block';
+            }, 500);
+        }
+
+        function getHealthBenefits(crop) {
+            const benefits = {
+                'Tomato': 'Rich in lycopene, tomatoes support heart health, reduce cancer risk, and improve skin health.',
+                'Carrot': 'High in beta-carotene, carrots promote eye health, improve digestion, and boost immunity.',
+                'Cabbage': 'Packed with antioxidants, cabbage supports digestion, reduces inflammation, and promotes heart health.',
+                'Potato': 'Good source of potassium, potatoes support nerve function, muscle control, and blood pressure regulation.',
+                'Mango': 'Rich in vitamins A and C, mangoes boost immunity, support eye health, and aid digestion.',
+                'Banana': 'High in potassium, bananas support heart health, aid digestion, and provide quick energy.',
+                'Orange': 'Excellent source of vitamin C, oranges boost immunity, support skin health, and improve iron absorption.',
+                'Watermelon': 'Hydrating and rich in lycopene, watermelon supports heart health and reduces muscle soreness.'
+            };
+            
+            return benefits[crop] || `This crop provides essential vitamins, minerals, and antioxidants that support overall health and wellbeing.`;
+        }
+
+        function updateNutritionData(crop) {
+            const nutritionData = {
+                'Tomato': [
+                    { nutrient: 'Calories', value: '18 kcal' },
+                    { nutrient: 'Vitamin C', value: '14 mg' },
+                    { nutrient: 'Vitamin A', value: '833 IU' },
+                    { nutrient: 'Potassium', value: '237 mg' },
+                    { nutrient: 'Lycopene', value: '2573 mcg' },
+                    { nutrient: 'Fiber', value: '1.2 g' }
+                ],
+                'Carrot': [
+                    { nutrient: 'Calories', value: '41 kcal' },
+                    { nutrient: 'Vitamin A', value: '16706 IU' },
+                    { nutrient: 'Vitamin K', value: '13.2 mcg' },
+                    { nutrient: 'Fiber', value: '2.8 g' },
+                    { nutrient: 'Potassium', value: '320 mg' },
+                    { nutrient: 'Beta-carotene', value: '8285 mcg' }
+                ],
+                'Cabbage': [
+                    { nutrient: 'Calories', value: '25 kcal' },
+                    { nutrient: 'Vitamin C', value: '36.6 mg' },
+                    { nutrient: 'Vitamin K', value: '76 mcg' },
+                    { nutrient: 'Folate', value: '43 mcg' },
+                    { nutrient: 'Fiber', value: '2.5 g' },
+                    { nutrient: 'Manganese', value: '0.2 mg' }
+                ],
+                'Potato': [
+                    { nutrient: 'Calories', value: '77 kcal' },
+                    { nutrient: 'Vitamin C', value: '19.7 mg' },
+                    { nutrient: 'Potassium', value: '421 mg' },
+                    { nutrient: 'Vitamin B6', value: '0.3 mg' },
+                    { nutrient: 'Fiber', value: '2.2 g' },
+                    { nutrient: 'Iron', value: '0.8 mg' }
+                ],
+                'Mango': [
+                    { nutrient: 'Calories', value: '60 kcal' },
+                    { nutrient: 'Vitamin C', value: '36.4 mg' },
+                    { nutrient: 'Vitamin A', value: '1082 IU' },
+                    { nutrient: 'Fiber', value: '1.6 g' },
+                    { nutrient: 'Folate', value: '43 mcg' },
+                    { nutrient: 'Copper', value: '0.1 mg' }
+                ],
+                'Banana': [
+                    { nutrient: 'Calories', value: '89 kcal' },
+                    { nutrient: 'Potassium', value: '358 mg' },
+                    { nutrient: 'Vitamin B6', value: '0.4 mg' },
+                    { nutrient: 'Vitamin C', value: '8.7 mg' },
+                    { nutrient: 'Magnesium', value: '27 mg' },
+                    { nutrient: 'Fiber', value: '2.6 g' }
+                ],
+                'Orange': [
+                    { nutrient: 'Calories', value: '47 kcal' },
+                    { nutrient: 'Vitamin C', value: '53.2 mg' },
+                    { nutrient: 'Fiber', value: '2.4 g' },
+                    { nutrient: 'Folate', value: '30 mcg' },
+                    { nutrient: 'Potassium', value: '181 mg' },
+                    { nutrient: 'Calcium', value: '40 mg' }
+                ],
+                'Watermelon': [
+                    { nutrient: 'Calories', value: '30 kcal' },
+                    { nutrient: 'Vitamin C', value: '8.1 mg' },
+                    { nutrient: 'Vitamin A', value: '569 IU' },
+                    { nutrient: 'Lycopene', value: '4532 mcg' },
+                    { nutrient: 'Potassium', value: '112 mg' },
+                    { nutrient: 'Magnesium', value: '10 mg' }
+                ]
+            };
+
+            const defaultNutrition = [
+                { nutrient: 'Calories', value: 'Varies' },
+                { nutrient: 'Vitamin C', value: 'Rich source' },
+                { nutrient: 'Fiber', value: 'Good source' },
+                { nutrient: 'Minerals', value: 'Essential' },
+                { nutrient: 'Antioxidants', value: 'Present' },
+                { nutrient: 'Vitamins', value: 'Multiple' }
+            ];
+
+            const data = nutritionData[crop] || defaultNutrition;
+            const nutritionDiv = document.getElementById('nutritionData');
+            nutritionDiv.innerHTML = '';
+
+            data.forEach(item => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4 col-6 mb-3';
+                col.innerHTML = `
+                    <div class="text-center p-3 border rounded bg-light">
+                        <h6 class="text-success">${item.nutrient}</h6>
+                        <p class="mb-0 fw-bold">${item.value}</p>
+                    </div>
+                `;
+                nutritionDiv.appendChild(col);
+            });
+        }
+    </script>
+</body>
+</html>

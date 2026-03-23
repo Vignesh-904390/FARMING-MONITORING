@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Agri Market - Agricultural Products</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-light: #4caf50;
+      --secondary: #ff9800;
+      --dark: #1b5e20;
+      --light: #e8f5e9;
+      --white: #ffffff;
+      --gray: #f5f5f5;
+      --text: #333333;
+      --price: #e53935;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header Styles */
+    .navbar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+      color: var(--white);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+    }
+    
+    .logo i {
+      font-size: 28px;
+      color: var(--secondary);
+    }
+    
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      margin: 0 5px;
+    }
+    
+    nav a:hover, nav a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    /* Market Hero */
+    .market-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') no-repeat center center/cover;
+      padding: 80px 0;
+      text-align: center;
+      color: var(--white);
+    }
+    
+    .market-hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    
+    .market-hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    
+    /* Search and Filter */
+    .market-controls {
+      background: var(--white);
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .controls-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    .search-box {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: 2px solid var(--light);
+      border-radius: 30px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .search-box input:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+    }
+    
+    .filter-controls {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .filter-select {
+      padding: 10px 15px;
+      border: 2px solid var(--light);
+      border-radius: 20px;
+      background: var(--white);
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-select:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    
+    /* Products Grid */
+    .products-section {
+      padding: 60px 0;
+    }
+    
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--dark);
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+    
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    
+    .category-tab {
+      padding: 10px 25px;
+      background: var(--white);
+      border: 2px solid var(--primary-light);
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .category-tab.active, .category-tab:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    
+    .product-card {
+      background: var(--white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--secondary);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+    
+    .product-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+    
+    .product-info {
+      padding: 20px;
+    }
+    
+    .product-category {
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .product-description {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    
+    .product-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--price);
+    }
+    
+    .original-price {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 1rem;
+      margin-left: 10px;
+    }
+    
+    .rating {
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+    
+    .btn-primary:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100vh;
+      background: var(--white);
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .cart-sidebar.active {
+      right: 0;
+    }
+    
+    .cart-header {
+      padding: 20px;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .cart-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    
+    .cart-close {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    
+    .cart-items {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    
+    .cart-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--gray);
+    }
+    
+    .cart-item-image {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .cart-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .cart-item-details {
+      flex: 1;
+    }
+    
+    .cart-item-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .cart-item-price {
+      color: var(--price);
+      font-weight: 600;
+    }
+    
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 5px;
+    }
+    
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .quantity-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 1px solid var(--primary);
+      background: var(--white);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    
+    .quantity {
+      font-weight: 600;
+    }
+    
+    .remove-item {
+      color: #f44336;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    
+    .cart-footer {
+      padding: 20px;
+      border-top: 1px solid var(--gray);
+    }
+    
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .checkout-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--secondary);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .checkout-btn:hover {
+      background: #f57c00;
+      transform: translateY(-2px);
+    }
+    
+    /* Cart Icon */
+    .cart-icon {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: var(--white);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      transition: all 0.3s ease;
+    }
+    
+    .cart-icon:hover {
+      transform: scale(1.1);
+    }
+    
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--secondary);
+      color: var(--white);
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      padding: 50px 0 20px;
+      text-align: center;
+    }
+    
+    footer p {
+      font-size: 1.1rem;
+      margin-top: 20px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar .container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      
+      nav a {
+        margin: 5px;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .market-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .controls-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .search-box {
+        min-width: 100%;
+      }
+      
+      .filter-controls {
+        justify-content: center;
+      }
+      
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      .cart-sidebar {
+        width: 100%;
+        right: -100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <i class="fas fa-seedling"></i> Agri Farming
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/farming">Farming</a>
+      <a href="/health">Health</a>
+      <a href="/market" class="active">Market</a>
+      <a href="/dashboard">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<section class="market-hero">
+  <div class="container">
+    <h1>Agri Market</h1>
+    <p>Fresh agricultural products directly from farms to your table</p>
+  </div>
+</section>
+
+<section class="market-controls">
+  <div class="container">
+    <div class="controls-container">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search for seeds, plants, vegetables, fruits...">
+      </div>
+      <div class="filter-controls">
+        <select class="filter-select" id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="seeds">Seeds</option>
+          <option value="plants">Plants</option>
+          <option value="vegetables">Vegetables</option>
+          <option value="fruits">Fruits</option>
+          <option value="tools">Farming Tools</option>
+        </select>
+        <select class="filter-select" id="priceFilter">
+          <option value="all">All Prices</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="container">
+    <h2 class="section-title">Featured Products</h2>
+    
+    <div class="category-tabs">
+      <div class="category-tab active" data-category="all">All Products</div>
+      <div class="category-tab" data-category="seeds">Seeds</div>
+      <div class="category-tab" data-category="plants">Plants</div>
+      <div class="category-tab" data-category="vegetables">Vegetables</div>
+      <div class="category-tab" data-category="fruits">Fruits</div>
+    </div>
+    
+    <div class="products-grid" id="productsGrid">
+      <!-- Products will be dynamically loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3 class="cart-title">Your Cart</h3>
+    <button class="cart-close" id="cartClose">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <!-- Cart items will be dynamically loaded here -->
+    <div class="empty-cart-message" id="emptyCartMessage">
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cartTotal">₹0.00</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- Cart Icon -->
+<div class="cart-icon" id="cartIcon">
+  <i class="fas fa-shopping-cart"></i>
+  <div class="cart-count" id="cartCount">0</div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Agri Farming | Fresh Products Direct from Farms <i class="fas fa-leaf"></i></p>
+  </div>
+</footer>
+
+<script>
+  // Sample product data with prices in Indian Rupees
+  const products = [
+    {
+      id: 1,
+      name: "Tomato Seeds",
+      category: "seeds",
+      price: 374.25,
+      originalPrice: 524.25,
+      image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "High-yield hybrid tomato seeds for home gardens",
+      rating: 4.5,
+      badge: "Popular"
+    },
+    {
+      id: 2,
+      name: "Bell Pepper Seeds",
+      category: "seeds",
+      price: 411.75,
+      originalPrice: null,
+      image: "https://images.unsplash.com/photo-1621944190310-e3cca1566bd5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Colorful bell pepper seeds for vibrant harvest",
+      rating: 4.2,
+      badge: null
+    },
+    {
+      id: 3,
+      name: "Tomato Seedlings",
+      category: "plants",
+      price: 974.25,
+      originalPrice: 1199.25,
+      image: "https://images.unsplash.com/photo-1596649299486-eb47baac3a80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Healthy tomato seedlings ready for transplanting",
+      rating: 4.7,
+      badge: "Best Seller"
+    },
+    {
+      id: 4,
+      name: "Strawberry Plants",
+      category: "plants",
+      price: 674.25,
+      originalPrice: null,
+      image: "https://images.unsplash.com/photo-1596633600109-ebafc56b8a8e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Sweet strawberry plants for delicious homegrown berries",
+      rating: 4.4,
+      badge: null
+    },
+    {
+      id: 5,
+      name: "Fresh Tomatoes",
+      category: "vegetables",
+      price: 299.25,
+      originalPrice: 374.25,
+      image: "https://images.unsplash.com/photo-1546470427-e212d4d21287?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Organic fresh tomatoes from local farms",
+      rating: 4.8,
+      badge: "Fresh"
+    },
+    {
+      id: 6,
+      name: "Bell Peppers",
+      category: "vegetables",
+      price: 336.75,
+      originalPrice: null,
+      image: "https://images.unsplash.com/photo-1525607551107-68e20c75b1a8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Colorful bell peppers packed with nutrients",
+      rating: 4.6,
+      badge: null
+    },
+    {
+      id: 7,
+      name: "Fresh Strawberries",
+      category: "fruits",
+      price: 524.25,
+      originalPrice: 674.25,
+      image: "https://images.unsplash.com/photo-1464454709131-ffd692591ee5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Sweet and juicy strawberries, freshly picked",
+      rating: 4.9,
+      badge: "Seasonal"
+    },
+    {
+      id: 8,
+      name: "Organic Apples",
+      category: "fruits",
+      price: 449.25,
+      originalPrice: null,
+      image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Crisp organic apples from sustainable orchards",
+      rating: 4.7,
+      badge: "Organic"
+    },
+    {
+      id: 9,
+      name: "Carrot Seeds",
+      category: "seeds",
+      price: 261.75,
+      originalPrice: 336.75,
+      image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fx8fHw%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Nutrient-rich carrot seeds for healthy harvest",
+      rating: 4.3,
+      badge: null
+    },
+    {
+      id: 10,
+      name: "Lettuce Plants",
+      category: "plants",
+      price: 599.25,
+      originalPrice: null,
+      image: "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Fresh lettuce plants for salads and sandwiches",
+      rating: 4.5,
+      badge: null
+    },
+    {
+      id: 11,
+      name: "Fresh Carrots",
+      category: "vegetables",
+      price: 224.25,
+      originalPrice: 299.25,
+      image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Sweet and crunchy organic carrots",
+      rating: 4.6,
+      badge: "Fresh"
+    },
+    {
+      id: 12,
+      name: "Fresh Oranges",
+      category: "fruits",
+      price: 374.25,
+      originalPrice: null,
+      image: "https://images.unsplash.com/photo-1547514701-42782101795e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+      description: "Juicy oranges packed with vitamin C",
+      rating: 4.8,
+      badge: "Vitamin Rich"
+    }
+  ];
+
+  // Cart state
+  let cart = [];
+  
+  // DOM elements
+  const productsGrid = document.getElementById('productsGrid');
+  const cartSidebar = document.getElementById('cartSidebar');
+  const cartIcon = document.getElementById('cartIcon');
+  const cartClose = document.getElementById('cartClose');
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  const cartCount = document.getElementById('cartCount');
+  const emptyCartMessage = document.getElementById('emptyCartMessage');
+  const searchInput = document.getElementById('searchInput');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const priceFilter = document.getElementById('priceFilter');
+  const categoryTabs = document.querySelectorAll('.category-tab');
+
+  // Initialize the page
+  document.addEventListener('DOMContentLoaded', function() {
+    displayProducts(products);
+    setupEventListeners();
+    updateCartDisplay();
+  });
+
+  // Display products in the grid
+  function displayProducts(productsToDisplay) {
+    productsGrid.innerHTML = '';
+    
+    if (productsToDisplay.length === 0) {
+      productsGrid.innerHTML = '<p class="no-products">No products found matching your criteria.</p>';
+      return;
+    }
+    
+    productsToDisplay.forEach(product => {
+      const productCard = createProductCard(product);
+      productsGrid.appendChild(productCard);
+    });
+  }
+
+  // Create product card HTML
+  function createProductCard(product) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+      <div class="product-image">
+        <img src="${product.image}" alt="${product.name}">
+      </div>
+      <div class="product-info">
+        <div class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</div>
+        <h3 class="product-title">${product.name}</h3>
+        <p class="product-description">${product.description}</p>
+        <div class="product-price">
+          <div>
+            <span class="price">₹${product.price.toFixed(2)}</span>
+            ${product.originalPrice ? `<span class="original-price">₹${product.originalPrice.toFixed(2)}</span>` : ''}
+          </div>
+          <div class="rating">
+            <i class="fas fa-star"></i> ${product.rating}
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-outline" onclick="addToWishlist(${product.id})">
+            <i class="far fa-heart"></i> Wishlist
+          </button>
+          <button class="btn btn-primary" onclick="addToCart(${product.id})">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    `;
+    return card;
+  }
+
+  // Setup event listeners
+  function setupEventListeners() {
+    // Cart toggle
+    cartIcon.addEventListener('click', toggleCart);
+    cartClose.addEventListener('click', toggleCart);
+    
+    // Search functionality
+    searchInput.addEventListener('input', filterProducts);
+    
+    // Filter functionality
+    categoryFilter.addEventListener('change', filterProducts);
+    priceFilter.addEventListener('change', filterProducts);
+    
+    // Category tabs
+    categoryTabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        // Remove active class from all tabs
+        categoryTabs.forEach(t => t.classList.remove('active'));
+        // Add active class to clicked tab
+        this.classList.add('active');
+        
+        // Filter products by category
+        const category = this.getAttribute('data-category');
+        filterProductsByCategory(category);
+      });
+    });
+  }
+
+  // Toggle cart sidebar
+  function toggleCart() {
+    cartSidebar.classList.toggle('active');
+  }
+
+  // Add product to cart
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    
+    // Check if product already in cart
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({
+        ...product,
+        quantity: 1
+      });
+    }
+    
+    updateCartDisplay();
+    showAddToCartMessage(product.name);
+  }
+
+  // Remove item from cart
+  function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    updateCartDisplay();
+  }
+
+  // Update quantity in cart
+  function updateQuantity(productId, change) {
+    const item = cart.find(item => item.id === productId);
+    if (!item) return;
+    
+    item.quantity += change;
+    
+    if (item.quantity <= 0) {
+      removeFromCart(productId);
+    } else {
+      updateCartDisplay();
+    }
+  }
+
+  // Update cart display
+  function updateCartDisplay() {
+    // Update cart count
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalItems;
+    
+    // Update cart items
+    cartItems.innerHTML = '';
+    
+    if (cart.length === 0) {
+      emptyCartMessage.style.display = 'block';
+      cartTotal.textContent = '₹0.00';
+      return;
+    }
+    
+    emptyCartMessage.style.display = 'none';
+    
+    let total = 0;
+    
+    cart.forEach(item => {
+      const itemTotal = item.price * item.quantity;
+      total += itemTotal;
+      
+      const cartItem = document.createElement('div');
+      cartItem.className = 'cart-item';
+      cartItem.innerHTML = `
+        <div class="cart-item-image">
+          <img src="${item.image}" alt="${item.name}">
+        </div>
+        <div class="cart-item-details">
+          <div class="cart-item-title">${item.name}</div>
+          <div class="cart-item-price">₹${item.price.toFixed(2)}</div>
+          <div class="cart-item-actions">
+            <div class="quantity-control">
+              <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+              <span class="quantity">${item.quantity}</span>
+              <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${item.id})">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      cartItems.appendChild(cartItem);
+    });
+    
+    // Update total
+    cartTotal.textContent = `₹${total.toFixed(2)}`;
+  }
+
+  // Show add to cart message
+  function showAddToCartMessage(productName) {
+    // Create toast notification
+    const toast = document.createElement('div');
+    toast.style.cssText = `
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      animation: fadeIn 0.3s, fadeOut 0.3s 2s forwards;
+    `;
+    toast.innerHTML = `<i class="fas fa-check-circle"></i> ${productName} added to cart!`;
+    
+    document.body.appendChild(toast);
+    
+    // Remove toast after animation
+    setTimeout(() => {
+      if (toast.parentNode) {
+        toast.parentNode.removeChild(toast);
+      }
+    }, 2300);
+  }
+
+  // Filter products based on search and filters
+  function filterProducts() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const category = categoryFilter.value;
+    const priceOrder = priceFilter.value;
+    
+    let filteredProducts = products;
+    
+    // Filter by search term
+    if (searchTerm) {
+      filteredProducts = filteredProducts.filter(product => 
+        product.name.toLowerCase().includes(searchTerm) || 
+        product.description.toLowerCase().includes(searchTerm)
+      );
+    }
+    
+    // Filter by category
+    if (category !== 'all') {
+      filteredProducts = filteredProducts.filter(product => product.category === category);
+    }
+    
+    // Sort by price
+    if (priceOrder === 'low') {
+      filteredProducts.sort((a, b) => a.price - b.price);
+    } else if (priceOrder === 'high') {
+      filteredProducts.sort((a, b) => b.price - a.price);
+    }
+    
+    displayProducts(filteredProducts);
+  }
+
+  // Filter products by category tab
+  function filterProductsByCategory(category) {
+    let filteredProducts = products;
+    
+    if (category !== 'all') {
+      filteredProducts = filteredProducts.filter(product => product.category === category);
+    }
+    
+    displayProducts(filteredProducts);
+  }
+
+  // Add to wishlist (placeholder function)
+  function addToWishlist(productId) {
+    const product = products.find(p => p.id === productId);
+    if (product) {
+      alert(`${product.name} added to wishlist!`);
+    }
+  }
+</script>
+
+</body>
+</html>
